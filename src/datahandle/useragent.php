@@ -472,6 +472,7 @@ class UserAgent
         'GeedoShopProductFinder',
         'Lanai', //robo sem vergonha que faz de conta que é Apple
         'UptimeRobot', //robo de ferramenta de update
+        'Fuzz Faster U Fool',
         'BluePex' //https://bluepex.com.br/ Blue Pex Security Platform
     );
 
