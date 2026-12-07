@@ -60,6 +60,7 @@ class Icon extends \View\I
         $icon = str_replace('times remove', 'x', $icon);
         $icon = str_replace('times', 'x', $icon);
         $icon = str_replace('cancel', 'x', $icon);
+        $icon = str_replace('question', 'circle-question-mark', $icon);
         $this->setData('lucide', $icon);
     }
 
