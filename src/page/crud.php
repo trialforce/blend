@@ -1002,7 +1002,7 @@ class Crud extends \Page\Page
         $div->addClass('col-12');
 
         $removeCode = '$(this).parent(\'.field-contain\').remove();';
-        $remove = new \View\Ext\Icon('trash multiple-edit-remove', null, $removeCode);
+        $remove = new \View\Ext\Icon('trash', null, $removeCode, 'multiple-edit-remove');
 
         $div->append($remove);
         $this->byId('seletedColumn')->val('');
