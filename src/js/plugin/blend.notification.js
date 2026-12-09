@@ -30,7 +30,7 @@ blend.notification.requestPermission = async function()
     }
 }
 
-blend.notification.new = async function (titulo, conteudo, link, icon)
+blend.notification.new = async function (titulo, conteudo, link, icon, linkExibida)
 {
     var okay = true;
     
@@ -54,6 +54,14 @@ blend.notification.new = async function (titulo, conteudo, link, icon)
       body: conteudo,
       icon: icon
     });
+
+    if (typeof linkExibida != 'undefined' && linkExibida && typeof p == 'function')
+    {
+        notification.onshow = function ()
+        {
+            p(linkExibida);
+        };
+    }
     
     if ( typeof link == 'undefined' || !link || link == '')
     {
