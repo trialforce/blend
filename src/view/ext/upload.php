@@ -54,4 +54,23 @@ class Upload extends \View\Input
             $this->change( "fileUpload('{$pageUrl}/{$event}',this)" );
         }
     }
+
+    /**
+     * Define se o campo aceita vários arquivos.
+     * @param bool $multiple
+     * @return \View\Ext\Upload
+     */
+    public function setMultiple(bool $multiple)
+    {
+        if ($multiple)
+        {
+            $this->setAttribute('multiple', 'multiple');
+        }
+        else
+        {
+            $this->removeAttribute('multiple');
+        }
+
+        return $this;
+    }
 }

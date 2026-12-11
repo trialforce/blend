@@ -49,14 +49,14 @@ function useImageCkEditor(a)
     window.close();
 }
 
-function createCkEditor(id)
+function createCkEditor(id, config)
 {
     //if not loaded yet, make it wait a little
     if (typeof CKEDITOR == 'undefined' || $('#' + id).length == 0)
     {
         setTimeout(function ()
         {
-            createCkEditor(id)
+            createCkEditor(id, config)
         }, 300);
         return;
     }
@@ -69,7 +69,8 @@ function createCkEditor(id)
         //return;
     }
 
-    let editor = CKEDITOR.replace(id,blend.ckeditor.getConfig());
+    config = config || blend.ckeditor.getConfig();
+    let editor = CKEDITOR.replace(id, config);
 
     //active the save button when editor changes
     editor.on('change', function ()

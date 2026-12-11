@@ -32,6 +32,12 @@ abstract class Combo extends \Component\Component
      */
     protected bool $createHeader = false;
 
+    /**
+     * Seleciona automaticamente quando a busca retorna um único item.
+     * @var bool
+     */
+    protected bool $autoSelectSingle = true;
+
     public function __construct($id = null)
     {
         parent::__construct($id);
@@ -45,6 +51,16 @@ abstract class Combo extends \Component\Component
     public function setCreateHeader(bool $createHeader): void
     {
         $this->createHeader = $createHeader;
+    }
+
+    /**
+     * Define se um único resultado deve ser selecionado automaticamente.
+     * @param bool $autoSelectSingle
+     * @return void
+     */
+    public function setAutoSelectSingle(bool $autoSelectSingle): void
+    {
+        $this->autoSelectSingle = $autoSelectSingle;
     }
 
     public function getInputLabel()
@@ -283,7 +299,7 @@ abstract class Combo extends \Component\Component
             $labelColumm = $columns[1];
 
             //automatically selected the first item, if only has one
-            if (count($data) == 1)
+            if ($this->autoSelectSingle && count($data) == 1)
             {
                 $selected = $data[0];
                 $value = \DataSource\Grab::getUserValue($indentificatorColumm, $selected);

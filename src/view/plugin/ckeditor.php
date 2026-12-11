@@ -17,12 +17,13 @@ namespace View\Plugin;
 class CkEditor extends \View\TextArea
 {
 
-    public function __construct($idName = NULL, $value = NULL, $class = NULL)
+    public function __construct($idName = NULL, $value = NULL, $class = NULL, array $config = [])
     {
         parent::__construct($idName, $value, $class . ' ck-editor');
 
         //addScriptOnde add the ckeditor.js only one time, but the callback is called always
-        \App::addJs("addScriptOnce('ckeditor/ckeditor.js', function(){createCkEditor('{$this->getId()}') } );");
+        $configJson = $config ? \Disk\Json::encode($config) : 'null';
+        \App::addJs("addScriptOnce('ckeditor/ckeditor.js', function(){createCkEditor('{$this->getId()}', {$configJson}) } );");
     }
 
 }
