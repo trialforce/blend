@@ -294,6 +294,7 @@ function slide(selector, medidas)
     items.appendChild(cloneFirst);
     items.insertBefore(cloneLast, firstSlide);
     group.addClass('loaded');
+    atualizaVideos();
 
     //mouse, touch and transition events
     if (!dataDragDisable) {
@@ -614,8 +615,31 @@ function slide(selector, medidas)
         }
         
         setActiveSymbol(index);
+        atualizaVideos();
 
         allowShift = true;
+    }
+
+    function atualizaVideos()
+    {
+        let videos = items.querySelectorAll(':scope > .slide video');
+
+        for (let i = 0; i < videos.length; i++)
+        {
+            videos[i].pause();
+        }
+
+        let videoAtual = slides[index] ? slides[index].querySelector('video') : null;
+
+        if (videoAtual)
+        {
+            let reproducao = videoAtual.play();
+
+            if (reproducao)
+            {
+                reproducao.catch(function () {});
+            }
+        }
     }
     
     function fullscreen(reproduzMidia)
