@@ -936,7 +936,7 @@ class Crud extends \Page\Page
 
         if ($this->isMultipleUpdateAllowed())
         {
-            $button = new \View\Ext\Button('multipleEdit', 'edit', 'Edição multipla', 'multipleEdit', 'clean', 'Edição múltipla');
+            $button = new \View\Ext\Button('multipleEdit', 'edit', 'Edição múltipla', 'multipleEdit', 'clean', 'Edição múltipla');
             $this->addButton($button, true);
         }
 
